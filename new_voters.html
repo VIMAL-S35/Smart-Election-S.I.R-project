@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}New Voters List{% endblock %}
+
+{% block content %}
+
+<h1 style="
+    
+    color:#ffffff;
+    margin-bottom:20px;
+">
+New Voters List
+</h1>
+
+<div style="overflow-x:auto;">
+<table class="voter-table">
+    <thead>
+        <tr>
+            <th>S.NO</th>
+            <th>Voter ID</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Mobile</th>
+            <th>Address</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for v in voters %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ v.voter_id }}</td>
+            <td>{{ v.name }}</td>
+            <td>{{ v.age }}</td>
+            <td>{{ v.mobile }}</td>
+            <td>{{ v.address }}</td>
+            <td>
+                {% if v.status == "Verified" %}
+                    <span class="badge verified">Verified</span>
+                {% else %}
+                    <span class="badge new">New</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+
+<style>
+.voter-table {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    border-collapse: collapse;
+    background: white;
+    font-size: 15px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.voter-table thead {
+    background: linear-gradient(135deg, #343c8b, #66bb6a);
+    color: white;
+}
+
+.voter-table th,
+.voter-table td {
+    padding: 12px 15px;
+    text-align: center;
+}
+
+.voter-table tbody tr {
+    border-bottom: 1px solid #ddd;
+    transition: background 0.3s;
+}
+
+.voter-table tbody tr:hover {
+    background: #f1f8e9;
+}
+
+.voter-table tbody tr:nth-child(even) {
+    background: #fafafa;
+}
+
+.voter-table th {
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+}
+
+/* STATUS BADGES */
+.badge {
+    padding: 6px 14px;
+    border-radius: 20px;
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.badge.verified {
+    background-color: #2e7d32;
+}
+
+.badge.new {
+    background-color: #f9a825;
+}
+</style>
+
+{% endblock %}

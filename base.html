@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}Smart SIR{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+        }
+
+        .header {
+            background-color: #3f51b5;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header a {
+            color: white;
+            text-decoration: none;
+            margin-left: 12px;
+            border: 1px solid white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .header a:hover {
+            background: white;
+            color: #3f51b5;
+        }
+
+        .content {
+            padding: 30px;
+        }
+        
+        .bg {
+    background: 
+        
+        url("https://us.123rf.com/450wm/starlinearts/starlinearts2404/starlinearts240400560/228204572-vote-india-voters-day-tricolor-background-celebrate-democracy-vector.jpg?ver=6") no-repeat center center fixed;
+
+    background-size: cover;
+    min-height: 100vh;
+}
+
+    </style>
+</head>
+
+<body class="bg">
+
+<div class="header">
+    <h2>SMART S.I.R for Election</h2>
+
+    <div>
+        {% if session.get("user") %}
+            👤 {{ session["user"] }}
+            <a href="{{ url_for('logout') }}">Logout</a>
+        {% else %}
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('signup') }}">Signup</a>
+        {% endif %}
+    </div>
+</div>
+
+<div class="content">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Home | Smart SIR{% endblock %}
+
+{% block content %}
+<style>
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.card {
+    background: white;
+    padding: 50px;
+    text-align: center;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card a {
+    text-decoration: none;
+    color: #3f51b5;
+    font-size: 18px;
+    font-weight: bold;
+}
+</style>
+
+<h3 style="text-align:center;">Special Intensive Revision</h3>
+<h1 style="text-align:center;">Welcome to Smart SIR Election System</h1>
+<p style="text-align:center;">Right to vote...!</p>
+
+<div class="cards">
+    <div class="card">
+        <a href="/check-login?next=register">New Voter Registration</a>
+    </div>
+
+    <div class="card">
+        <a href="/check-login?next=verify">Voter Verification</a>
+    </div>
+
+    <div class="card">
+        <a href="/check-login?next=new-voters">New Voter List</a>
+    </div>
+
+    <div class="card">
+        <a href="/check-login?next=old-voters"> Old Voter List</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}New Voter Registration{% endblock %}
+
+{% block content %}
+<div style="max-width:500px; margin:auto; background:white; padding:30px; border-radius:10px; box-shadow:0 10px 25px rgba(0,0,0,0.15);">
+
+    <h2 style="text-align:center; color:#3f51b5;">🆕 New Voter Registration</h2>
+
+    <form method="POST">
+        <input type="text" name="name" placeholder="Full Name" required>
+
+        <input type="date" name="dob" required>
+
+        <input type="text" name="mobile" placeholder="Mobile Number" required>
+
+        <textarea name="address" placeholder="Full Address" required></textarea>
+
+        <button type="submit">Apply for Voter ID</button>
+    </form>
+
+    {% if msg %}
+        <p style="text-align:center; margin-top:15px; color:green;">{{ msg }}</p>
+    {% endif %}
+</div>
+
+<style>
+input, textarea {
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+}
+button {
+    width:100%;
+    padding:12px;
+    background:#3f51b5;
+    color:white;
+    border:none;
+    border-radius:5px;
+}
+</style>
+{% endblock %}

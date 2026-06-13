@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Voter Verification{% endblock %}
+
+{% block content %}
+<style>
+.box {
+    max-width: 450px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+input, button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 12px;
+}
+button {
+    background: rgb(43, 46, 192);
+    color: white;
+    border: none;
+    border-radius: 6px;
+}
+.success { color: rgb(53, 80, 202); }
+.error { color: red; }
+</style>
+
+<div class="box">
+    <h2>✅ Voter Verification</h2>
+
+    <form method="POST">
+        <input type="text" name="voter_id" placeholder="Voter ID" required>
+        <input type="text" name="name" placeholder="Name" required>
+        <input type="text" name="address" placeholder="Address" required>
+        <button type="submit">Verify</button>
+    </form>
+
+    {% if voter %}
+        <div class="success">
+            <p><b>Voter ID:</b> {{ voter.voter_id }}</p>
+            <p><b>Name:</b> {{ voter.name }}</p>
+            <p><b>Address:</b> {{ voter.address }}</p>
+        </div>
+    {% endif %}
+
+    {% if msg %}
+        <p class="error">{{ msg }}</p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Old Voters List{% endblock %}
+
+{% block content %}
+
+<h1 style="
+    color:#fafafb;
+    margin-bottom:20px;
+">
+    Old Voters List
+</h1>
+
+<div style="overflow-x:auto;">
+<table class="voter-table">
+    <thead>
+        <tr>
+            <th>S.NO</th>
+            <th>Voter ID</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Mobile</th>
+            <th>Constituency</th>
+            <th>Address</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for v in voters %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ v.voter_id }}</td>
+            <td>{{ v.name }}</td>
+            <td>{{ v.age }}</td>
+            <td>{{ v.mobile }}</td>
+            <td>{{ v.constituency }}</td>
+            <td>{{ v.address }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+
+<style>
+.voter-table {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    border-collapse: collapse;
+    background: white;
+    font-size: 15px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.voter-table thead {
+    background: linear-gradient(135deg, #3f51b5, #5c6bc0);
+    color: white;
+}
+
+.voter-table th,
+.voter-table td {
+    padding: 12px 15px;
+    text-align: center;
+}
+
+.voter-table tbody tr {
+    border-bottom: 1px solid #ddd;
+    transition: background 0.3s;
+}
+
+.voter-table tbody tr:hover {
+    background: #f4f6ff;
+}
+
+.voter-table tbody tr:nth-child(even) {
+    background: #fafafa;
+}
+
+.voter-table th {
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+}
+</style>
+
+{% endblock %}

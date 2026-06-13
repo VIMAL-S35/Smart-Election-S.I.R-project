@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart SIR 2026 - Voter Verification</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+            text-align: center;
+            margin-top: 50px;
+        }
+        .box {
+            background: white;
+            padding: 30px;
+            width: 400px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+        input, button {
+            padding: 10px;
+            width: 90%;
+            margin: 10px;
+        }
+        button {
+            background-color: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .error {
+            color: red;
+        }
+        .success {
+            color: green;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>🗳 Smart SIR 2026</h2>
+    <form method="POST">
+        <input type="text" name="voter_id" placeholder="Enter Voter ID (e.g., TN1001)" required>
+        <input type="text"name=
+        <button type="submit">Verify</button>
+    </form>
+
+    {% if voter %}
+        <div class="success">
+            <h3>✅ Voter Verified</h3>
+            <p><b>Voter ID:</b> {{ voter.voter_id }}</p>
+            <p><b>Name:</b> {{ voter.name }}</p>
+            <p><b>Address:</b> {{ voter.address }}</p>
+        </div>
+    {% endif %}
+
+    {% if msg %}
+        <p class="error">{{ msg }}</p>
+    {% endif %}
+</div>
+
+</body>
+</html>
